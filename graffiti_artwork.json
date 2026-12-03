@@ -16991,6 +16991,42 @@
         "sourceImage": "assets/graffiti/originals/beastie-boys-intergalactic-fuzzy-logic-remix-tag-original.png",
         "sourceSha256": "2aed3ad464e196af0888cd325fb6769230521e5e75b25b31937f6eec7ff30e97"
       }
+    },
+    {
+      "id": "beastie-boys-putting-shame-in-your-game-prunes-remix",
+      "title": "Putting Shame In Your Game (Prunes Remix)",
+      "artist": "Beastie Boys",
+      "album": "Hello Nasty (Deluxe Edition / Remastered)",
+      "status": "ready",
+      "transparent": true,
+      "textReviewed": true,
+      "paletteReviewed": true,
+      "noSiteBranding": true,
+      "palette": [
+        "#281C38",
+        "#72558B",
+        "#C7C8DD",
+        "#D8A55B",
+        "#A36567"
+      ],
+      "paletteSource": "Hello Nasty — artist-store 25th anniversary deluxe 4LP cover",
+      "paletteNote": "公式2023年復刻盤ジャケットの紫がかった暗色と金色を参照した目視近似。実物の配色抽出ではなく、ジャケットの絵柄やロゴは使わない。",
+      "image": "assets/graffiti/beastie-boys-putting-shame-in-your-game-prunes-remix-sized-v1.webp",
+      "originalImage": "assets/graffiti/originals/beastie-boys-putting-shame-in-your-game-prunes-remix-tag-original.png",
+      "displaySizing": {
+        "version": 1,
+        "alphaThreshold": 8,
+        "paddingFraction": 0.07,
+        "visibleBox": [
+          141,
+          68,
+          1867,
+          893
+        ],
+        "outputSha256": "9b1c058922ebd15e80c8f7d3c34e0522e2f5e730bd346bfb59fa339c23728079",
+        "sourceImage": "assets/graffiti/originals/beastie-boys-putting-shame-in-your-game-prunes-remix-tag-original.png",
+        "sourceSha256": "da55ebfb518b405660dc6737eff3aaa5044f44ac6404d9138e81d1b8d573019e"
+      }
     }
   ],
   "backgroundRule": "Genuine transparent paint layer, opaque white paint highlights retained; textured wall is rendered by the site.",
