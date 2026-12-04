@@ -93363,5 +93363,144 @@
     "datePublished": "2026-11-14",
     "noteReviewedAt": "2026-11-14",
     "addedOrder": 716
+  },
+  {
+    "id": "beastie-boys-putting-shame-in-your-game-prunes-remix",
+    "title": "Putting Shame In Your Game (Prunes Remix)",
+    "artist": "Beastie Boys",
+    "primaryArtist": "Beastie Boys",
+    "primaryArtists": [
+      "Beastie Boys"
+    ],
+    "artists": [
+      "Beastie Boys"
+    ],
+    "album": "Hello Nasty (Deluxe Edition / Remastered)",
+    "year": null,
+    "yearBasis": "1998年は『Hello Nasty』原盤の年。参照したPrunes Remixは2009年リマスターで、同版の正確な初出年と当時のマスターは照合中。配信ページのアルバム年をRemix初出年には転用しない。",
+    "yearStatus": "unconfirmed",
+    "yearDisplayNote": "Prunes Remixの初出年未確認。ここで聴くのは2009年リマスター。",
+    "label": "Capitol Records / Grand Royal / Beastie Boys",
+    "producer": "The Prunes（Remix）",
+    "producers": [
+      "The Prunes"
+    ],
+    "region": "New York",
+    "scene": "New York",
+    "regionBasis": "既存Beastie Boys掲載作品の活動地域に合わせる。録音地やRemix制作地は特定しない。",
+    "category": "Hip Hop",
+    "moods": [
+      "グルーヴ"
+    ],
+    "sources": [
+      {
+        "label": "Beastie Boys公式ストア — Hello Nasty (Deluxe Edition)",
+        "url": "https://shopde.beastieboys.com/en/products/beastie-boys-hello-nasty",
+        "kind": "公式の2023年復刻盤。2009年の4LP版を復刻し、Disc 1 B3の原曲とDisc 3 B3のPrunes Remixを区別。配色の参照にも使用。"
+      },
+      {
+        "label": "Beastie Boys - Topic — Prunes Remix / Remastered 2009",
+        "url": "https://www.youtube.com/watch?v=dhxkYHKBSj0",
+        "kind": "公式Topic音源。公開メタデータのリマスター版名と権利表記を確認し、oEmbedで曲名・投稿元を照合。"
+      },
+      {
+        "label": "Spotify — Beastie Boys / The Prunes",
+        "url": "https://open.spotify.com/track/55CBaJypTT2yDAZS4UJrVh",
+        "kind": "正規配信。Prunes Remixの版名、The Prunesのクレジット、Spotify掲載尺4分26秒。YouTubeの尺には転用しない。"
+      },
+      {
+        "label": "Beastie Boys - Topic — 原曲の2009年リマスター",
+        "url": "https://www.youtube.com/watch?v=NmjlZQdNFe8",
+        "kind": "比較用の原曲。Prunes Remixの登録音源とは異なる。"
+      }
+    ],
+    "essayTitle": "同じB面の三曲目。中身は同じじゃない。",
+    "deck": "『Hello Nasty』のB面3曲目は、盤を替えると括弧がひとつ増える。Prunes Remixを、その括弧ごと選ぶ。",
+    "essay": [
+      "同じアルバムの、同じB面の三曲目。ところが1枚目と3枚目では、曲名の後ろに付く括弧が違う。『Hello Nasty』のデラックス盤の曲目を眺めていると、原曲の居場所まで引き継いだみたいで面白い。3枚目のB面を、うっかりいつもの曲だと思って聴くのも悪くない。",
+      "原曲と行き来するなら、ラップの言葉より、ひと息ついた隙間に耳を置きたい。何が前に出て、何が後ろへ下がったのか。同じ声を手がかりにすると、背後の配置が変わったところを拾いやすい。『Prunes Remix』の括弧は、その違いを聴くための小さな目印だ。"
+    ],
+    "essaySources": [
+      [
+        0
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "facts": [
+      {
+        "title": "同じ曲名、別のB面",
+        "text": "公式のデラックス4LP曲目では、原曲はDisc 1 B3、Prunes RemixはDisc 3 B3。サイトでは後者の2009年リマスター音源を案内する。",
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "title": "The Prunesの表記",
+        "text": "正規配信のクレジットはBeastie BoysとThe Prunes。Spotifyでこの版の掲載尺は4分26秒。",
+        "sources": [
+          2
+        ]
+      }
+    ],
+    "samples": [],
+    "sampleStatus": "Prunes Remix固有の使用素材は一次資料で未照合。原曲からサンプル情報を継承しない。",
+    "sounds": [],
+    "listening": [
+      "原曲と順にかけ、声が途切れる短い隙間に残るリズムや音の距離を比べる。"
+    ],
+    "collections": [
+      "east"
+    ],
+    "editorialCrates": [],
+    "connections": [],
+    "context": "原曲や「Prunes RMX 2」ではなく、2009年リマスター配信でPrunes Remixと明記された版。",
+    "youtube": {
+      "id": "dhxkYHKBSj0",
+      "url": "https://www.youtube.com/watch?v=dhxkYHKBSj0",
+      "title": "Putting Shame In Your Game (Prunes Remix/Remastered 2009)",
+      "channel": "Beastie Boys - Topic",
+      "type": "Official Audio / Prunes Remix (Remastered 2009)",
+      "official": true,
+      "verified": "2026-12-04",
+      "metadataVerified": true,
+      "playbackVerified": false,
+      "embeddedPlaybackVerified": false,
+      "japanPlaybackVerified": false,
+      "exactMasterVerified": false,
+      "verification": "公開YouTube oEmbed HTTP 200で完全な版タイトル、Beastie Boys - Topic、チャンネルID UCe6E2f1FNQZ0XuCJ4GlONwQを確認。配信メタデータの2009年表記を公式デラックス盤曲目と照合。実音声・埋め込み・日本可否・原盤マスター同一性は未確認。"
+    },
+    "selectedRelease": {
+      "album": "Hello Nasty (Deluxe Edition / Remastered)",
+      "year": 2009,
+      "note": "選択した正規Topicのリマスター表記。1998年のアルバム原盤および2023年の復刻盤の年とは区別。"
+    },
+    "versionBasis": "公式4LP曲目と正規Topicの版名が一致。原曲のTopic、別表記Prunes RMX 2は選ばない。初出と厳密なマスター一致は未確認。",
+    "art": {
+      "word": "PUTTING SHAME IN YOUR GAME",
+      "lines": [
+        "PUTTING SHAME",
+        "IN YOUR GAME"
+      ],
+      "tag": "BEASTIE BOYS / PRUNES REMIX",
+      "style": "tag",
+      "seed": 2026120401,
+      "palette": [
+        "#281C38",
+        "#72558B",
+        "#C7C8DD",
+        "#D8A55B",
+        "#A36567"
+      ],
+      "paletteSource": "Hello Nasty — artist-store 25th anniversary deluxe 4LP cover",
+      "paletteSourceUrl": "https://shopde.beastieboys.com/en/products/beastie-boys-hello-nasty",
+      "paletteNote": "公式2023年復刻盤ジャケットの紫がかった暗色と金色を参照した目視近似。実物の配色抽出ではなく、ジャケットの絵柄やロゴは使わない。"
+    },
+    "datePublished": "2026-12-04",
+    "noteReviewedAt": "2026-12-04",
+    "addedOrder": 717
   }
 ]
