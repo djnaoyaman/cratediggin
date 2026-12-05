@@ -17063,6 +17063,42 @@
         "sourceImage": "assets/graffiti/originals/beastie-boys-so-whatcha-want-soul-assassin-remix-tag-original.png",
         "sourceSha256": "060abfe78b10bf33a2e292d53dbb6e7e2ee2b666a1d9963ac6ef3f11e103554b"
       }
+    },
+    {
+      "id": "busta-rhymes-woo-hah-got-you-all-in-check-fila-mix-3",
+      "title": "Woo Hah!! Got You All in Check (Fila Mix 3)",
+      "artist": "Busta Rhymes",
+      "album": "The Coming (25th Anniversary Super Deluxe Edition)",
+      "status": "ready",
+      "transparent": true,
+      "textReviewed": true,
+      "paletteReviewed": true,
+      "noSiteBranding": true,
+      "palette": [
+        "#181111",
+        "#8C1916",
+        "#B7251C",
+        "#BA8A42",
+        "#F7E6CC"
+      ],
+      "paletteSource": "The Coming — 1996年のElektra盤ジャケット",
+      "paletteNote": "赤のタイトル、暗い画面、金の額縁と淡い文字を目視で近似した。写真、ロゴ、額縁の造形と元の文字は使用しない。",
+      "image": "assets/graffiti/busta-rhymes-woo-hah-got-you-all-in-check-fila-mix-3-sized-v1.webp",
+      "originalImage": "assets/graffiti/originals/busta-rhymes-woo-hah-got-you-all-in-check-fila-mix-3-tag-original.png",
+      "displaySizing": {
+        "version": 1,
+        "alphaThreshold": 8,
+        "paddingFraction": 0.07,
+        "visibleBox": [
+          173,
+          57,
+          2293,
+          756
+        ],
+        "outputSha256": "f71ebfef547db3c45ca74baa197f4bb00538de6077a0b3b186b07dee39a5f578",
+        "sourceImage": "assets/graffiti/originals/busta-rhymes-woo-hah-got-you-all-in-check-fila-mix-3-tag-original.png",
+        "sourceSha256": "81be67bdb1050aa3aa0a84e170f6d5f776f51fdee4c01bb23d7a3fd690f7aa99"
+      }
     }
   ],
   "backgroundRule": "Genuine transparent paint layer, opaque white paint highlights retained; textured wall is rendered by the site.",
