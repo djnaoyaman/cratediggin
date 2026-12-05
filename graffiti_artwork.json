@@ -17027,6 +17027,42 @@
         "sourceImage": "assets/graffiti/originals/beastie-boys-putting-shame-in-your-game-prunes-remix-tag-original.png",
         "sourceSha256": "da55ebfb518b405660dc6737eff3aaa5044f44ac6404d9138e81d1b8d573019e"
       }
+    },
+    {
+      "id": "beastie-boys-so-whatcha-want-soul-assassin-remix",
+      "title": "So What'Cha Want (Soul Assassin Remix Version)",
+      "artist": "Beastie Boys",
+      "album": "Check Your Head (Deluxe Edition / Remastered 2009)",
+      "status": "ready",
+      "transparent": true,
+      "textReviewed": true,
+      "paletteReviewed": true,
+      "noSiteBranding": true,
+      "palette": [
+        "#171615",
+        "#4D4B48",
+        "#898681",
+        "#B8B4AC",
+        "#F3EEE5"
+      ],
+      "paletteSource": "Check Your Head — Apple Music deluxe / remastered cover",
+      "paletteNote": "確認した正規ジャケットの白黒写真と白文字から、暗墨・温かい灰色・白を目視で近似。写真・ロゴ・構図は転載しない。",
+      "image": "assets/graffiti/beastie-boys-so-whatcha-want-soul-assassin-remix-sized-v1.webp",
+      "originalImage": "assets/graffiti/originals/beastie-boys-so-whatcha-want-soul-assassin-remix-tag-original.png",
+      "displaySizing": {
+        "version": 1,
+        "alphaThreshold": 8,
+        "paddingFraction": 0.07,
+        "visibleBox": [
+          175,
+          58,
+          2318,
+          767
+        ],
+        "outputSha256": "c5910cbf6837c3c46e2b15a53093c6c9ac35129763887819347617d81b422526",
+        "sourceImage": "assets/graffiti/originals/beastie-boys-so-whatcha-want-soul-assassin-remix-tag-original.png",
+        "sourceSha256": "060abfe78b10bf33a2e292d53dbb6e7e2ee2b666a1d9963ac6ef3f11e103554b"
+      }
     }
   ],
   "backgroundRule": "Genuine transparent paint layer, opaque white paint highlights retained; textured wall is rendered by the site.",
