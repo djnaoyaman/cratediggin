@@ -93641,5 +93641,146 @@
     "datePublished": "2026-12-05",
     "noteReviewedAt": "2026-12-05",
     "addedOrder": 718
+  },
+  {
+    "id": "busta-rhymes-woo-hah-got-you-all-in-check-fila-mix-3",
+    "title": "Woo Hah!! Got You All in Check (Fila Mix 3)",
+    "artist": "Busta Rhymes",
+    "primaryArtist": "Busta Rhymes",
+    "primaryArtists": [
+      "Busta Rhymes"
+    ],
+    "artists": [
+      "Busta Rhymes"
+    ],
+    "album": "The Coming (25th Anniversary Super Deluxe Edition)",
+    "year": 1996,
+    "yearBasis": "BnF所蔵のElektra盤 Flipmode Remixes がFila Mix 3を独立収録し、原盤年を1996年と記録。案内するのは2021年リマスター。",
+    "yearStatus": "confirmed",
+    "yearDisplayNote": "リミックスの原盤は1996年。リンク先は2021年リマスター。",
+    "label": "Elektra Records",
+    "producer": "Fila Brazillia（Remix）",
+    "producers": [
+      "Fila Brazillia"
+    ],
+    "region": "New York",
+    "scene": "Brooklyn / East Coast",
+    "regionBasis": "Busta Rhymesの活動地域。リミックス制作地ではない。",
+    "category": "Hip Hop",
+    "moods": [
+      "力強い"
+    ],
+    "sources": [
+      {
+        "label": "Rhino/Elektra — Busta Rhymes - Topic",
+        "url": "https://www.youtube.com/watch?v=ctValsTB_lE",
+        "kind": "正規配信のタイトル、版とチャンネルをoEmbedで照合。"
+      },
+      {
+        "label": "Rhino — The Coming 25周年盤",
+        "url": "https://www.rhino.com/article/busta-rhymes-the-coming-25th-anniversary-super-deluxe-edition-available-from-rhino-on-april",
+        "kind": "発売元の34曲目表記。33曲目のFila Mix 4とは別。"
+      },
+      {
+        "label": "フランス国立図書館 — Flipmode Remixes",
+        "url": "https://catalogue.bnf.fr/ark:/12148/cb38380003p",
+        "kind": "Elektra原盤年1996年、Fila Mix 3の独立収録と尺。"
+      },
+      {
+        "label": "Apple Music — The Coming (25th Anniversary Deluxe Edition)",
+        "url": "https://music.apple.com/us/album/the-coming-25th-anniversary-deluxe-edition/1557922067",
+        "kind": "正規配信の4分54秒と版・別リミックスを照合。"
+      }
+    ],
+    "essayTitle": "「3」と「4」は、続けて聴きたい。",
+    "deck": "同じ叫びに、別々の曲名札。25周年盤で隣に並んだ、Fila Brazilliaの二つの版。",
+    "essay": [
+      "曲名の最後に、小さく「3」と書いてある。25周年盤では、その一つ前が「4」。順番まで逆に並んでいるので、再生する前からちょっと引っかかる。こういう数字は、気を抜くと全部同じに見える。",
+      "「3」は4分54秒、「4」は6分39秒。ここで選んだのは短いほうだ。二つを頭から順にかけて、まず同じ声がどこで合図に聞こえるかを比べてみたい。数字の違いは、それから耳に残る。"
+    ],
+    "essaySources": [
+      [
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "facts": [
+      {
+        "title": "同じ曲名で「3」と「4」",
+        "text": "Rhinoの25周年盤はFila Mix 4を33曲目、Fila Mix 3を34曲目に収録する。ページは後者のみ。",
+        "sources": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "title": "原盤とリマスターは別",
+        "text": "フランス国立図書館の音盤記録では、Fila Mix 3を1996年のElektra音源として確認できる。",
+        "sources": [
+          0,
+          2
+        ]
+      }
+    ],
+    "samples": [],
+    "sampleStatus": "このリミックスに固有の素材は未照合。原曲のサンプル情報を流用しない。",
+    "sounds": [],
+    "listening": [
+      "Fila Mix 4と続けて、声が響く位置と各版の尺を比較する。"
+    ],
+    "collections": [
+      "east"
+    ],
+    "editorialCrates": [],
+    "connections": [],
+    "context": "1996年のリミックスと別版を混同せず、Rhino/Elektraの2021年正規配信を案内する。",
+    "youtube": {
+      "id": "ctValsTB_lE",
+      "url": "https://www.youtube.com/watch?v=ctValsTB_lE",
+      "title": "Woo Hah!! Got You All in Check (Fila Mix 3) [2021 Remaster]",
+      "channel": "Busta Rhymes - Topic",
+      "type": "Official Audio / Fila Mix 3 2021 Remaster",
+      "official": true,
+      "verified": "2026-12-06",
+      "metadataVerified": true,
+      "playbackVerified": false,
+      "embeddedPlaybackVerified": false,
+      "japanPlaybackVerified": false,
+      "exactMasterVerified": false,
+      "verification": "YouTube公開oEmbedとRhino/Elektraの版名。サイトでの実再生と日本からの再生は未確認。"
+    },
+    "selectedRelease": {
+      "album": "The Coming (25th Anniversary Super Deluxe Edition)",
+      "year": 2021,
+      "note": "Rhino/Elektra 配信の2021年リマスター。1996年原盤とは区別。"
+    },
+    "versionBasis": "BnF原盤のFila Mix 3とRhino再発34曲目。Fila Mix 4、Jay Dee版、原曲は不採用。",
+    "art": {
+      "word": "WOO HAH!! GOT YOU ALL IN CHECK",
+      "lines": [
+        "WOO HAH!!",
+        "GOT YOU ALL IN CHECK"
+      ],
+      "tag": "BUSTA RHYMES / FILA MIX 3",
+      "style": "tag",
+      "seed": 2026120601,
+      "palette": [
+        "#181111",
+        "#8C1916",
+        "#B7251C",
+        "#BA8A42",
+        "#F7E6CC"
+      ],
+      "paletteSource": "The Coming — 1996年のElektra盤ジャケット",
+      "paletteSourceUrl": "https://getondown.com/products/the-coming-2-lp",
+      "paletteNote": "赤のタイトル、暗い画面、金の額縁と淡い文字を目視で近似した。写真、ロゴ、額縁の造形と元の文字は使用しない。"
+    },
+    "datePublished": "2026-12-06",
+    "noteReviewedAt": "2026-12-06",
+    "addedOrder": 719
   }
 ]
