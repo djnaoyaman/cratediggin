@@ -9,7 +9,7 @@ function fixture(opts={}){
  const doc={body:elem('body'),cookie:opts.cookie||'',prerendering:opts.prerendering||false,head:{appendChild(n){scripts.push(n)}},
  querySelector(s){if(s==='footer')return elem('footer');if(s.includes('canonical'))return canon.url?{getAttribute:()=>canon.url}:null;if(s.includes('robots'))return opts.noindex?{getAttribute:()=> 'noindex'}:null;return null;},
  createElement:elem,addEventListener(k,f){(listeners[k]??=[]).push(f)},getElementById(k){if(k==='sample-yt')return frame;return {value:values[k]||'',getAttribute:()=>k==='my-crate-tab'&&opts.privateCrate?'true':'false',hidden:false}}};
- const window={CrateMINARoutes:{[prefix]:{content_group:'catalog',content_id:'home'},[prefix+'songs/'+id+'.html']:{content_group:'song',content_id:id},[prefix+'songs/']:{content_group:'catalog',content_id:'songs'}},addEventListener(k,f){(listeners[k]??=[]).push(f)},...opts.window};
+ const window={CrateMINARoutes:{[prefix]:{content_group:'catalog',content_id:'home'},[prefix+'tracks/'+id+'.html']:{content_group:'song',content_id:id},[prefix+'tracks/']:{content_group:'catalog',content_id:'tracks'}},addEventListener(k,f){(listeners[k]??=[]).push(f)},...opts.window};
  window.top=opts.iframe?{}:window;window.self=window;
  const ctx={window,document:doc,location:loc,navigator:{userAgent:'Reader',...opts.navigator},localStorage:store(storage),sessionStorage:store(session),URL,URLSearchParams,console};
  vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/assets/analytics-privacy.js'),'utf8'),ctx);

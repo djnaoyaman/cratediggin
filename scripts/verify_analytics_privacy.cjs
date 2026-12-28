@@ -7,7 +7,7 @@ for(const opts of [{},{storage:{[key]:'denied'}},{storage:{...granted,'mina:prod
  {storage:granted,navigator:{globalPrivacyControl:true}},{storage:granted,navigator:{doNotTrack:'1'}},{storage:granted,url:host+prefix+'?q=PRIVATE'},
  {storage:granted,url:host+prefix+'?mina_internal=1'},{storage:granted,url:host+prefix+'?preview=1'},{storage:granted,url:host+prefix+'?gtm_debug=1'},
  {storage:granted,url:host+prefix+'#debug'},{storage:granted,url:'http://localhost/cratediggin/'},{storage:granted,url:host+prefix+'404.html'},
- {storage:granted,url:host+prefix+'unlisted.html'},{storage:granted,canonical:host+prefix+'songs/'},{storage:granted,noindex:true},{storage:granted,iframe:true},
+ {storage:granted,url:host+prefix+'unlisted.html'}, {storage:granted,url:host+prefix+'songs/'+id+'.html',canonical:host+prefix+'tracks/'+id+'.html'},{storage:granted,canonical:host+prefix+'tracks/'},{storage:granted,noindex:true},{storage:granted,iframe:true},
  {storage:granted,prerendering:true},{storage:granted,window:{gtag(){}}},{storage:granted,session:{mina_internal:'1'}},{storage:granted,privateCrate:true}]){
  const f=fixture(opts);f.fire('pageshow',{});f.api?.view();f.api?.send('playback_start',{song_id:id,content_type:'song'});assert.equal(f.scripts.length,0,JSON.stringify(opts));assert.equal(f.events().length,0);
 }
@@ -18,7 +18,7 @@ assert.equal(f.events().length,1);assert.equal(f.events()[0][2].site_id,'cratedi
 const consent=Array.from(f.window.dataLayer).find(x=>x[0]==='consent')[2];for(const k of ['ad_storage','ad_user_data','ad_personalization','personalization_storage'])assert.equal(consent[k],'denied');
 const router=fs.readFileSync('src/app/router.js','utf8').split(' function route(){')[0];vm.runInContext(router,f.ctx);vm.runInContext('trackPage();trackPage()',f.ctx);
 assert.equal(f.events().length,1);
-f.navigate(prefix+'songs/'+id+'.html');f.navigate(prefix+'songs/'+id+'.html?sort=title#top');assert.equal(f.events().length,2);
+f.navigate(prefix+'tracks/'+id+'.html');f.navigate(prefix+'tracks/'+id+'.html?sort=title#top');assert.equal(f.events().length,2);
 f.navigate(prefix);assert.equal(f.events().length,3);
 assert.ok(f.events().every(x=>x[2].page_referrer===''&&!x[2].page_location.includes('?')&&!x[2].page_location.includes('#')));
 f.api.send('playback_start',{song_id:id,content_type:'song',private:'PRIVATE'});f.api.send('share',{method:'native',url:'PRIVATE'});assert.equal(f.events().length,5);
@@ -28,4 +28,4 @@ f.loc.href=host+prefix+'?q=PRIVATE';f.api.check();assert.equal(f.window[next],tr
 f=fixture({storage:granted});f.fire('pageshow',{});assert.equal(f.events().length,1);
 f.values.search='PRIVATE';f.fire('input',{target:{id:'search'}});assert.equal(f.window[next],true);f.api.send('share',{method:'native'});assert.equal(f.events().length,1);
 f=fixture({storage:granted});f.fire('pageshow',{});f.no.events.click();assert.equal(f.storage.get(key),'denied');assert.equal(f.window[next],true);f.api.view();assert.equal(f.events().length,1);
-console.log('PASS initial consent + 26 hard exclusions, route and back dedupe, safe fixed payloads, no playlist history/search, legacy refusal and opt-out');
+console.log('PASS initial consent + 27 hard exclusions, route and back dedupe, safe fixed payloads, no playlist history/search, legacy refusal and opt-out');

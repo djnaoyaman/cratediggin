@@ -43,7 +43,15 @@ def finalize_mina(dist, host):
         if head.canonical!=[u] or head.excluded or '</head>' not in text or '<footer' not in text: raise ValueError('Noncanonical or excluded sitemap file: '+u)
         parts=rel.strip('/').removesuffix('.html').split('/')
         content_id=parts[-1] or 'home'
-        group='catalog' if len(parts)==1 else {'songs':'song','artists':'artist','features':'feature','guides':'guide'}.get(parts[0],'catalog')
+        # URL migration has already moved song URLs to tracks/ and feature
+        # URLs to artists/ or producers/. Artist IDs are generated SHA-256
+        # prefixes; named IDs under those prefixes identify feature articles.
+        group='catalog'
+        if len(parts)>1:
+            if parts[0]=='tracks': group='song'
+            elif parts[0]=='artists': group='artist' if re.fullmatch(r'[0-9a-f]{16}',content_id) else 'feature'
+            elif parts[0]=='producers': group='feature'
+            elif parts[0]=='guides': group='guide'
         routes[p.path]={'content_group':group,'content_id':content_id}
         allowed[target]=u
     if not routes:raise ValueError('Empty sitemap')

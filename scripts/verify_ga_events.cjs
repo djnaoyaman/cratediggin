@@ -1,6 +1,6 @@
 const {fixture,host,prefix,id,key}=require('./mina_vm_fixture.cjs');
 const assert=require('node:assert/strict');
-const f=fixture({storage:{[key]:'granted'},url:host+prefix+'songs/'+id+'.html'});f.fire('pageshow',{});assert.equal(f.events().length,1);
+const f=fixture({storage:{[key]:'granted'},url:host+prefix+'tracks/'+id+'.html'});f.fire('pageshow',{});assert.equal(f.events().length,1);
 const fire=(state,extra={})=>f.fire('message',{origin:'https://www.youtube.com',source:f.source,data:JSON.stringify({event:'onStateChange',info:state}),...extra});
 fire(1,{origin:'https://example.com'});fire(1,{source:{}});assert.equal(f.events().length,1);
 fire(1);fire(1);assert.equal(f.events().length,2);assert.equal(f.events()[1][1],'sample_playback_start');assert.equal(f.events()[1][2].item_id,id);

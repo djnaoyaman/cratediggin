@@ -74,7 +74,7 @@
  }
  function check(){if(started&&choice()!=='granted')stop();refresh(false);}
  const exact=(v,values)=>typeof v==='string'&&values.includes(v);
- function song(v){return typeof v==='string' && /^[A-Za-z0-9_-]+$/.test(v) && Object.hasOwn(routes,prefix+'songs/'+v+'.html');}
+ function song(v){return typeof v==='string' && /^[A-Za-z0-9_-]+$/.test(v) && Object.hasOwn(routes,prefix+'tracks/'+v+'.html');}
  function send(name,p={}){
   // This boundary rebuilds every payload from public IDs and fixed enumerations.
   if(!p||typeof p!=='object')return false;
@@ -134,7 +134,7 @@
   const state=data?.event==='onStateChange'?data.info:data?.event==='infoDelivery'?data.info?.playerState:undefined;
   if(![0,1,2,3,5,-1].includes(state))return;
   const prior=states.get(frame);states.set(frame,state);if(state!==1||prior===1)return;
-  const id=location.pathname.match(/\/songs\/([a-zA-Z0-9_-]+)\.html$/)?.[1];send('sample_playback_start',{song_id:id});
+  const id=location.pathname.match(/\/tracks\/([a-zA-Z0-9_-]+)\.html$/)?.[1];send('sample_playback_start',{song_id:id});
  });
  ['visibilitychange','prerenderingchange'].forEach(e=>document.addEventListener(e,()=>refresh()));
  refresh(false);

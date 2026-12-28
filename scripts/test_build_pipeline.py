@@ -24,8 +24,8 @@ class PipelineTests(unittest.TestCase):
         return '<html><head><title>Fixture</title><link rel="canonical" href="'+pipeline.HOST+'/'+relative+'"></head><body><main id="view" tabindex="-1">'+body+'</main><footer>Footer</footer></body></html>'
 
     def seed(self,root):
-        sitemap='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+pipeline.HOST+'/'+p+'</loc></url>' for p in ['editor.html','songs/song.html'])+'</urlset>'
-        for name,value in {'dist/editor.html':self.page('editor.html','old profile'),'dist/app.js':'// app','dist/songs/song.html':self.page('songs/song.html','song page'),'dist/photo.webp':'encoded image','.build-support/frontend.json':'{}','dist/sitemap.xml':sitemap,'dist/analytics-privacy.js':'// analytics fixture','dist/mina-consent.css':'/* consent fixture */'}.items():self.write(name,value)
+        sitemap='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+pipeline.HOST+'/'+p+'</loc></url>' for p in ['editor.html','tracks/song.html'])+'</urlset>'
+        for name,value in {'dist/editor.html':self.page('editor.html','old profile'),'dist/app.js':'// app','dist/tracks/song.html':self.page('tracks/song.html','song page'),'dist/photo.webp':'encoded image','.build-support/frontend.json':'{}','dist/sitemap.xml':sitemap,'dist/analytics-privacy.js':'// analytics fixture','dist/mina-consent.css':'/* consent fixture */'}.items():self.write(name,value)
 
     def bootstrap(self):
         selected=pipeline.plan(self.root,self.cache);self.assertEqual(selected['mode'],'full')
@@ -33,7 +33,7 @@ class PipelineTests(unittest.TestCase):
         pipeline.save_cache(self.root,self.cache,selected);self.full.reset_mock();self.profile.reset_mock()
 
     def test_profile_change_preserves_music_images_and_shared_bundle(self):
-        self.bootstrap();before={p:pipeline.digest(self.root/'dist'/p) for p in ['songs/song.html','photo.webp','app.js']}
+        self.bootstrap();before={p:pipeline.digest(self.root/'dist'/p) for p in ['tracks/song.html','photo.webp','app.js']}
         self.write('editor_profile.json','{"name":"Updated author"}');selected=pipeline.plan(self.root,self.cache)
         self.assertEqual(selected['stages'],['profile'])
         report=pipeline.build(self.root,self.cache,selected,full_runner=self.full,profile_runner=self.profile)
