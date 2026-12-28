@@ -18,23 +18,33 @@
   return {site_id:site, site_category:'music', content_group:item.content_group, content_id:item.content_id,
           page_location:host+path, page_title:'MINA | Crate Diggin | '+item.content_id, page_referrer:''};
  }
- if (!route()) return;
+ let blockedDocument=false;
  let started=false, stopped=false, failed=false, lastPath=null, currentPage=null;
+ // Capture the entry URL synchronously, before SPA navigation can remove its flags.
+ // Once a forbidden URL was observed, this document must never start analytics.
+ function captureExclusion() {
+  try {
+   const query=new URLSearchParams(location.search);
+   if(query.get('mina_no_track')==='1'||query.get('mina_internal')==='1') localStorage.setItem('mina:production','1');
+   if([...query.keys()].some(k=>/^(?:q|s|search|query|keyword)$|^(?:(?:qa|debug|preview|test|analytics|release|mina_preview|mina_internal|mina_no_track)(?:$|[_-])|gtm_)/i.test(k)) ||
+      query.get('via')==='test' || (location.hash && /^#(?:\/|preview|debug|qa|test|gtm_)/i.test(location.hash))) blockedDocument=true;
+  } catch { blockedDocument=true; }
+  if(blockedDocument)stop();
+  return blockedDocument;
+ }
+ captureExclusion();
+ if (!route()) return;
  const on=v=>v==='1'||v==='true';
  function choice() {
   try {
-   const query=new URLSearchParams(location.search);
-   if (query.get('mina_no_track')==='1'||query.get('mina_internal')==='1') localStorage.setItem('mina:production','1');
-   if (!route() || ['search','timeline-search','reading-search'].some(id=>document.getElementById(id)?.value?.trim()) ||
+   if (captureExclusion() || !route() || ['search','timeline-search','reading-search'].some(id=>document.getElementById(id)?.value?.trim()) ||
        document.getElementById('my-crate-tab')?.getAttribute('aria-pressed')==='true' || navigator.webdriver || /CodexBrowser|HeadlessChrome/i.test(navigator.userAgent||'') ||
        navigator.globalPrivacyControl || navigator.doNotTrack==='1' || window.doNotTrack==='1' ||
        window.minaOptOut || window.__MINA_INTERNAL__ || window[legacyDisable]===true || (window[disable]&&!stopped) ||
        Object.keys(window).some(k=>k.startsWith('ga-disable-') && k!==disable && window[k]) ||
        internal.some(k=>on(localStorage.getItem(k))||on(sessionStorage.getItem(k))) ||
        localStorage.getItem('analytics_consent')==='denied' || sessionStorage.getItem('analytics_consent')==='denied' ||
-       /(?:^|;\s*)(?:(?:mina_internal|mina_analytics_disabled|kpp_internal|mina:production|mina:opt-out|ga-disable-G-71ENPHWEJH)=(?:1|true)|analytics_consent=denied)(?:;|$)/.test(document.cookie) ||
-       [...query.keys()].some(k=>/^(?:q|s|search|query|keyword)$|^(?:(?:qa|debug|preview|test|analytics|release|mina_preview|mina_internal|mina_no_track)(?:$|[_-])|gtm_)/i.test(k)) ||
-       query.get('via')==='test' || (location.hash && /^#(?:\/|preview|debug|qa|test|gtm_)/i.test(location.hash))) return 'blocked';
+       /(?:^|;\s*)(?:(?:mina_internal|mina_analytics_disabled|kpp_internal|mina:production|mina:opt-out|ga-disable-G-71ENPHWEJH)=(?:1|true)|analytics_consent=denied)(?:;|$)/.test(document.cookie)) return 'blocked';
    return localStorage.getItem(consent)==='granted' ? 'granted' : 'denied';
   } catch { return 'blocked'; }
  }
@@ -89,7 +99,7 @@
   else return false;
   return publish(name,fields);
  }
- window.CrateAnalyticsPrivacy=Object.freeze({view,check,send});
+ window.CrateAnalyticsPrivacy=Object.freeze({view,check,send,captureExclusion});
  const panel=document.createElement('section');
  panel.className='mina-analytics-consent';panel.setAttribute('aria-label','アクセス解析の設定');
  const button=label=>{const b=document.createElement('button');b.type='button';b.textContent=label;return b;};
@@ -112,7 +122,7 @@
  }
  yes.addEventListener('click',e=>{if(e.isTrusted)choose('granted');});no.addEventListener('click',()=>choose('denied'));
  // Popstate renders the canonical route in router.js; the completed view records the new page.
- window.addEventListener('popstate',()=>{const page=route();if(page&&choice()!=='granted')stop();});
+ window.addEventListener('popstate',()=>{if(captureExclusion())stop();const page=route();if(page&&choice()!=='granted')stop();});
  ['storage','hashchange'].forEach(e=>window.addEventListener(e,()=>refresh(false)));
  window.addEventListener('pageshow',e=>{if(e.persisted)lastPath=null;refresh();});
  document.addEventListener('input',e=>{if(['search','timeline-search','reading-search'].includes(e.target?.id))check();},true);

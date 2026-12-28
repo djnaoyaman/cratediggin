@@ -68,9 +68,19 @@ const waitViews=(p,n)=>p.waitForFunction(n=>Array.from(window.dataLayer||[]).fil
    assert.equal(trackEvents[1][0],'playback_start');assert.equal(trackEvents[1][1].item_id,expectedId);
    await tp.waitForFunction(()=>window.__minaTagStub===1);assert.equal(trackReq.length,1);await tc.close();
   }
-  for(const [suffix,storage,opts] of [['404.html',{},{}],['missing.html',{},{}],['?q=PRIVATE',{},{}],['?preview=1',{},{}],['',{'mina:production':'1'},{}],['',{'ga-disable-G-71ENPHWEJH':'true'},{}],['',{}, {userAgent:'CodexBrowser fixture'}],['',{}, {reader:false}]]){
+  for(const [suffix,storage,opts] of [['404.html',{},{}],['missing.html',{},{}],['?q=PRIVATE',{},{}],['?preview=1',{},{}],['?qa=true',{},{}],['?gtm_debug=1',{},{}],['?via=test',{},{}],['?mina_internal=1',{},{}],['#debug',{},{}],['',{'mina:production':'1'},{}],['',{'ga-disable-G-71ENPHWEJH':'true'},{}],['',{}, {userAgent:'CodexBrowser fixture'}],['',{}, {reader:false}]]){
    const req=[],c=await fixture(browser,req,{storage:{[KEY]:'granted',...storage},...opts}),p=await c.newPage();
-   await p.goto(HOST+PREFIX+suffix,{waitUntil:'domcontentloaded'});assert.equal((await events(p)).length,0,suffix);assert.equal(req.length,0,suffix);await c.close();
+   await p.goto(HOST+PREFIX+suffix,{waitUntil:'load'});
+   if(suffix.startsWith('?')||suffix.startsWith('#')){
+    await p.waitForFunction(()=>window.CrateAnalyticsPrivacy&&document.getElementById('search'),null,{timeout:25000});
+    await p.evaluate(()=>{history.replaceState(history.state,'',location.pathname);window.CrateAnalyticsPrivacy.view();window.CrateAnalyticsPrivacy.view();});
+    await p.locator('header [data-nav="songs"]').click();
+    await p.waitForURL(u=>u.pathname===PREFIX+'tracks/');
+    await p.evaluate(()=>window.CrateAnalyticsPrivacy.view());
+    await p.getByRole('button',{name:'アクセス解析の設定　オフ',exact:true}).click();
+    assert(await p.getByRole('button',{name:'許可する',exact:true}).isDisabled(),suffix);
+   }
+   assert.equal((await events(p)).length,0,suffix);assert.equal(req.length,0,suffix);await c.close();
   }
   console.log('PASS isolated Chromium 390/1200, consent/SPA/back/refusal, search, 404, production and legacy opt-out; all external requests intercepted');
  }finally{await browser.close();}

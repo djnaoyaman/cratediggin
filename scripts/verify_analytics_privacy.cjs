@@ -11,6 +11,21 @@ for(const opts of [{},{storage:{[key]:'denied'}},{storage:{...granted,'mina:prod
  {storage:granted,prerendering:true},{storage:granted,window:{gtag(){}}},{storage:granted,session:{mina_internal:'1'}},{storage:granted,privateCrate:true}]){
  const f=fixture(opts);f.fire('pageshow',{});f.api?.view();f.api?.send('playback_start',{song_id:id,content_type:'song'});assert.equal(f.scripts.length,0,JSON.stringify(opts));assert.equal(f.events().length,0);
 }
+// A URL sanitizer or SPA can remove disallowed flags. The entry exclusion
+// must survive this even before the first page_view or interactive consent.
+for(const suffix of ['?preview=1','?q=PRIVATE','?qa=true','?gtm_debug=1','?via=test','?mina_internal=1','#debug','#/songs']){
+ for(const storage of [granted,{}]){
+  const x=fixture({storage,url:host+prefix+suffix});
+  x.loc.href=host+prefix;x.fire('pageshow',{});x.api.view();
+  x.yes.events.click({isTrusted:true});x.api.view();
+  assert.equal(x.scripts.length,0,suffix);assert.equal(x.events().length,0,suffix);
+ }
+}
+const normalized=fixture({storage:granted});
+normalized.loc.href=host+prefix+'?preview=1';
+assert.equal(normalized.api.captureExclusion(),true);
+normalized.loc.href=host+prefix;normalized.api.view();
+assert.equal(normalized.scripts.length,0);
 let f=fixture();f.fire('pageshow',{});assert.equal(f.scripts.length,0);f.yes.events.click({isTrusted:false});assert.equal(f.scripts.length,0);
 f.yes.events.click({isTrusted:true});assert.equal(f.scripts.length,1);
 assert.equal(f.scripts[0].src,'https://www.googletagmanager.com/gtm.js?id=GTM-5C8NB8QH');assert.equal(f.scripts[0].referrerPolicy,'no-referrer');
@@ -28,4 +43,4 @@ f.loc.href=host+prefix+'?q=PRIVATE';f.api.check();assert.equal(f.window[next],tr
 f=fixture({storage:granted});f.fire('pageshow',{});assert.equal(f.events().length,1);
 f.values.search='PRIVATE';f.fire('input',{target:{id:'search'}});assert.equal(f.window[next],true);f.api.send('share',{method:'native'});assert.equal(f.events().length,1);
 f=fixture({storage:granted});f.fire('pageshow',{});f.no.events.click();assert.equal(f.storage.get(key),'denied');assert.equal(f.window[next],true);f.api.view();assert.equal(f.events().length,1);
-console.log('PASS initial consent + 27 hard exclusions, route and back dedupe, safe fixed payloads, no playlist history/search, legacy refusal and opt-out');
+console.log('PASS initial consent + 27 hard exclusions, 16 normalized-entry exclusion cases, route and back dedupe, safe fixed payloads, no playlist history/search, legacy refusal and opt-out');

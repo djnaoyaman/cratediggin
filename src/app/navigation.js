@@ -28,11 +28,13 @@
   return pageRegistry[value]?.path||pageRegistry['#/'].path;
  }
  function replaceBrowseRoute(value){
+  window.CrateAnalyticsPrivacy?.captureExclusion();
   const url=new URL(routeURL(value),location.origin),old=new URL(location.href);
   for(const key of campaignKeys)if(old.searchParams.has(key))url.searchParams.set(key,old.searchParams.get(key));
   history.replaceState({...history.state,crateRoute:value},'',url.pathname+url.search);
  }
  function navigate(value,{replace=false}={}){
+  window.CrateAnalyticsPrivacy?.captureExclusion();
   rememberBrowse();
   history[replace?'replaceState':'pushState'](replace?{...history.state,crateRoute:value}:{crateRoute:value},'',routeURL(value));
   route();
