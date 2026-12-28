@@ -276,12 +276,6 @@ for page in DIST.rglob('*.html'):
     if BASE_PATH:
         text=re.sub(r'((?:href|src)=")/(?!/|'+re.escape(BASE_PATH.lstrip('/'))+'/)',lambda m:m[1]+BASE_PATH+'/',text)
     text=re.sub(r'((?:href|src)="[^"]*?(?:style\.css|app\.js|art\.js|releases\.js|playlist\.js|timeline\.js|catalog-explorer\.js|filters\.js|tracks\.js|favicon\.svg|favicon-32\.png|favicon\.ico|apple-touch-icon\.png))(?:\?v=[0-9.]+)?(")',lambda m:m[1]+'?v='+release['version']+m[2],text)
-    privacy=(ROOT/'src/assets/analytics-privacy.js').read_text()
-    analytics='<!-- GOOGLE_ANALYTICS -->\n<script>'+privacy+'\nwindow.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("set",{page_location:CrateAnalyticsURL(location.href,true),page_referrer:CrateAnalyticsReferrer(document.referrer)});gtag("js",new Date());gtag("config","G-71ENPHWEJH",{send_page_view:false});</script>\n<script async src="https://www.googletagmanager.com/gtag/js?id=G-71ENPHWEJH"></script>\n<!-- /GOOGLE_ANALYTICS -->'
-    text=re.sub(r'<!-- GOOGLE_ANALYTICS -->.*?<!-- /GOOGLE_ANALYTICS -->', '', text, flags=re.S)
-    if '/app.js' not in text:
-        analytics += '<script>gtag(\"event\",\"page_view\",{page_title:document.title,page_location:CrateAnalyticsURL(location.href,true),page_referrer:CrateAnalyticsReferrer(document.referrer)});</script>'
-    text=text.replace('</head>',analytics+'</head>') if '</head>' in text else text.replace('<body',analytics+'<body',1)
     page.write_text(text, encoding='utf-8')
 manifest=json.loads((DIST/'site.webmanifest').read_text(encoding='utf-8'))
 manifest['start_url']=BASE_PATH+'/'
@@ -296,6 +290,9 @@ finalize_discovery(ROOT,DIST,HOST,tracks,features,guides)
 for page in DIST.rglob("*.html"):
     if page.name == "404.html":continue  # The existing redirect shell intentionally has no head.
     page.write_text(normalize_brand_head(page.read_text(encoding="utf-8"),BASE_PATH),encoding="utf-8")
+
+from mina_analytics import finalize_mina
+finalize_mina(DIST, HOST)
 
 # Delivery-only derivatives preserve all authored source images and URLs.
 # Release build-time image caches before the final encoder stage.

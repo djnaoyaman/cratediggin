@@ -14,14 +14,18 @@ class PipelineTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory(dir=temporary_root);self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name);self.cache=self.root/'.build-cache'
         for name,value in {'editor_profile.json':'{"name":"Author"}','profile_content.py':'# profile','tracks.json':'[]','src/app/core.js':'// player','src/assets/site.css':'body{}','src/assets/photo.webp':'original image','scripts/build_pipeline.py':'# builder'}.items():self.write(name,value)
-        self.full=Mock(side_effect=self.seed);self.profile=Mock(side_effect=lambda root:(root/'dist/editor.html').write_text('new profile'))
+        self.full=Mock(side_effect=self.seed);self.profile=Mock(side_effect=lambda root:self.write('dist/editor.html',self.page('editor.html','new profile')))
         self.client=Mock(side_effect=lambda root:(root/'dist/app.js').write_text('// changed client'))
 
     def write(self,name,value):
         p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value);return p
 
+    def page(self,relative,body):
+        return '<html><head><title>Fixture</title><link rel="canonical" href="'+pipeline.HOST+'/'+relative+'"></head><body><main id="view" tabindex="-1">'+body+'</main><footer>Footer</footer></body></html>'
+
     def seed(self,root):
-        for name,value in {'dist/editor.html':'old profile','dist/app.js':'// app','dist/songs/song.html':'song page','dist/photo.webp':'encoded image','.build-support/frontend.json':'{}'}.items():self.write(name,value)
+        sitemap='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+pipeline.HOST+'/'+p+'</loc></url>' for p in ['editor.html','tracks/song.html'])+'</urlset>'
+        for name,value in {'dist/editor.html':self.page('editor.html','old profile'),'dist/app.js':'// app','dist/tracks/song.html':self.page('tracks/song.html','song page'),'dist/photo.webp':'encoded image','.build-support/frontend.json':'{}','dist/sitemap.xml':sitemap,'dist/analytics-privacy.js':'// analytics fixture','dist/mina-consent.css':'/* consent fixture */'}.items():self.write(name,value)
 
     def bootstrap(self):
         selected=pipeline.plan(self.root,self.cache);self.assertEqual(selected['mode'],'full')
@@ -29,13 +33,15 @@ class PipelineTests(unittest.TestCase):
         pipeline.save_cache(self.root,self.cache,selected);self.full.reset_mock();self.profile.reset_mock()
 
     def test_profile_change_preserves_music_images_and_shared_bundle(self):
-        self.bootstrap();before={p:pipeline.digest(self.root/'dist'/p) for p in ['songs/song.html','photo.webp','app.js']}
+        self.bootstrap();before={p:pipeline.digest(self.root/'dist'/p) for p in ['tracks/song.html','photo.webp','app.js']}
         self.write('editor_profile.json','{"name":"Updated author"}');selected=pipeline.plan(self.root,self.cache)
         self.assertEqual(selected['stages'],['profile'])
         report=pipeline.build(self.root,self.cache,selected,full_runner=self.full,profile_runner=self.profile)
         self.full.assert_not_called();self.profile.assert_called_once()
         self.assertEqual(report['music_generation'],'not executed');self.assertEqual(report['image_processing'],'not executed')
         self.assertEqual(before,{p:pipeline.digest(self.root/'dist'/p) for p in before})
+        self.assertIn('<!-- MINA_ANALYTICS -->',(self.root/'dist/editor.html').read_text())
+        self.assertIn('/cratediggin/editor.html',(self.root/'dist/mina-routes.js').read_text())
 
     def test_client_change_never_calls_music_or_profile_generation(self):
         self.bootstrap();self.write('src/app/core.js','// changed player');selected=pipeline.plan(self.root,self.cache)
@@ -83,7 +89,7 @@ class PipelineTests(unittest.TestCase):
         self.write('profile_content.py',"import json\ndef render_profile(root,base):\n data=json.loads((root/'editor_profile.json').read_text())\n return '<article class=\"editor-profile\"><h1>'+data['name']+'</h1></article>'\n")
         def full(root):
             self.seed(root)
-            self.write('dist/editor.html','<html><head><title>Old</title></head><body><main id="view" tabindex="-1">old</main></body></html>')
+            self.write('dist/editor.html',self.page('editor.html','old'))
         runner=lambda root:render(root,root/'dist',pipeline.HOST)
         selected=pipeline.plan(self.root,self.cache);pipeline.build(self.root,self.cache,selected,full_runner=full,profile_runner=runner);pipeline.save_cache(self.root,self.cache,selected)
         before=pipeline.inventory(self.root/'dist')

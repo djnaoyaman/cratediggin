@@ -44,6 +44,8 @@ jobs:
         run: python scripts/build_pipeline.py plan --github-output "$GITHUB_OUTPUT"
       - name: Test build isolation and cache integrity
         run: python -m unittest discover -s scripts -p test_build_pipeline.py -v
+      - name: Verify canonical MINA route gate
+        run: python -m unittest discover -s scripts -p test_mina_analytics.py -v
       - name: Verify truthful site and profile update dates
         run: python -m unittest discover -s scripts -p test_site_update_dates.py -v
       - name: Verify compact owner profile contract
@@ -101,6 +103,7 @@ jobs:
         run: |
           npm install --no-save playwright@1.62.1
           npx playwright install --with-deps chromium
+          node scripts/verify_mina_browser.cjs
           mkdir -p /tmp/crate-preview
           ln -s "$GITHUB_WORKSPACE/dist" /tmp/crate-preview/cratediggin
           python -m http.server 8765 --directory /tmp/crate-preview >/tmp/crate-preview.log 2>&1 &

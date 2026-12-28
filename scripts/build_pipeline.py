@@ -153,6 +153,8 @@ def build(root,cache,selected,full_runner=None,client_runner=None,profile_runner
     from site_update_dates import finalize_update_dates
     finalize_update_dates(root, root/'dist', set().union(*(set(v) for v in selected['inputs'].values())))
     bust_assets(root/'dist', ['metadata.js'])
+    from mina_analytics import finalize_mina
+    finalize_mina(root/'dist', HOST)
     report={**selected,'elapsed_seconds':round(time.monotonic()-start,3),'image_processing':'full build only' if 'full' in selected['stages'] else 'not executed','music_generation':'executed' if 'full' in selected['stages'] else 'not executed'}
     return report
 
