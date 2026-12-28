@@ -10,10 +10,15 @@ permissions:
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pages-pr-validation-{0}', github.event.pull_request.number) || 'github-pages' }}
   cancel-in-progress: true
+# Pin Python iteration order across independent runners, including equal casefold keys.
+env:
+  PYTHONHASHSEED: '137'
+  TZ: UTC
 jobs:
   validate:
     runs-on: ubuntu-latest
     outputs:
+      digest: ${{ steps.fingerprint.outputs.digest }}
       publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@v6
@@ -84,6 +89,9 @@ jobs:
       - name: Build selected outputs
         if: steps.plan.outputs.publish == 'true'
         run: python scripts/build_pipeline.py build
+      - name: Save inventory before QA
+        if: steps.plan.outputs.publish == 'true'
+        run: python .github/mina/release.py before
       - name: Validate authored profile and affected outputs
         if: steps.plan.outputs.publish == 'true'
         run: python scripts/validate_site.py --mode "${{ steps.plan.outputs.mode }}"
@@ -143,6 +151,19 @@ jobs:
             /tmp/feature-spacing-*.png
             /tmp/feature-spacing-report.json
           if-no-files-found: error
+      - name: Fingerprint the validated Pages output
+        if: steps.plan.outputs.publish == 'true'
+        id: fingerprint
+        run: python .github/mina/release.py actual
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.publish == 'true'
+        with:
+          name: mina-delivery
+          path: |
+            ${{ runner.temp }}/mina-live.json
+            ${{ runner.temp }}/native.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Save validated site outputs
         if: steps.plan.outputs.publish == 'true'
         run: python scripts/build_pipeline.py cache
@@ -261,9 +282,117 @@ jobs:
         if: github.event_name != 'pull_request' && steps.plan.outputs.publish == 'true'
         with:
           path: dist
+  integrity:
+    name: Independent release build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    timeout-minutes: 75
+    outputs:
+      digest: ${{ steps.independent.outputs.digest }}
+      level: ${{ steps.risk.outputs.level }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: production
+        name: Resolve last deployed SHA and verify PR parents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/mina/production.py
+      - id: risk
+        env:
+          BASE_SHA: ${{ steps.production.outputs.base }}
+        run: python .github/mina/risk.py --base "$BASE_SHA"
+      - if: steps.risk.outputs.level == '4'
+        run: python .github/mina/test_risk.py
+      - name: Restore only the last deployed inventory
+        uses: actions/cache/restore@v4
+        with:
+          path: .build-cache
+          key: ${{ runner.os }}-site-v1-${{ steps.production.outputs.base }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/cratediggin-image-delivery-cache
+          key: ${{ runner.os }}-image-delivery-${{ hashFiles('image_delivery.py') }}-${{ steps.production.outputs.base }}
+      - run: |
+          python -m pip install Pillow markdown-it-py==4.0.0
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core
+      - id: independent
+        name: Verify catalog, assets, URL retention and independent build
+        env:
+          BASE_SHA: ${{ steps.production.outputs.base }}
+          LEVEL: ${{ steps.risk.outputs.level }}
+        run: python .github/mina/release.py guard
+      - name: Exercise the archive in Chromium and WebKit
+        if: steps.risk.outputs.level == '3' || steps.risk.outputs.level == '4'
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit
+          python .github/mina/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mina-risk
+          path: |
+            ${{ runner.temp }}/mina-risk.json
+            ${{ runner.temp }}/independent.json
+          retention-days: 14
+  contract:
+    name: MINA publication contract
+    if: always()
+    needs: [validate, integrity]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        if: needs.validate.outputs.publish == 'true' && needs.validate.result == 'success' && needs.integrity.result == 'success'
+        with:
+          pattern: mina-*
+          merge-multiple: true
+      - name: List differing release files
+        if: needs.validate.outputs.publish == 'true' && needs.validate.result == 'success' && needs.integrity.result == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a,b=[json.loads(Path(k+'.json').read_text()) for k in ('native','independent')]
+          diff=sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k))
+          print('Output file differences:',len(diff),diff[:50],flush=True)
+          if diff: raise SystemExit(1)
+          PY
+      - name: Require successful QA, valid level and matching release bytes
+        env:
+          NATIVE: ${{ needs.validate.result }}
+          SECOND: ${{ needs.integrity.result }}
+          LEVEL: ${{ needs.integrity.outputs.level }}
+          FIRST_DIGEST: ${{ needs.validate.outputs.digest }}
+          SECOND_DIGEST: ${{ needs.integrity.outputs.digest }}
+          PUBLISH: ${{ needs.validate.outputs.publish }}
+        run: |
+          test "$NATIVE" = success && test "$SECOND" = success || exit 1
+          [[ "$LEVEL" =~ ^[1-4]$ && "$SECOND_DIGEST" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          if [[ "$PUBLISH" == true || "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            test "$FIRST_DIGEST" = "$SECOND_DIGEST" || exit 1
+          else
+            test "$PUBLISH" = false || exit 1
+          fi
+          echo "MINA L$LEVEL verified output $SECOND_DIGEST"
   deploy:
     if: github.event_name != 'pull_request' && needs.validate.outputs.publish == 'true'
-    needs: validate
+    needs: [validate, contract]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -290,3 +419,17 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  verify-public:
+    name: Compare public files after push
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mina-delivery
+          path: ${{ runner.temp }}
+      - run: python3 .github/mina/release.py live
