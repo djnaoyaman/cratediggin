@@ -1,0 +1,34 @@
+{
+  "site_url": "https://djnaoyaman.github.io/cratediggin/",
+  "public_root": ".",
+  "source_mode": "generated",
+  "catalog": "tracks.json",
+  "authority": "tracks.json is the sole song source. Authored feature, profile and artwork records and src/ are inputs. The Pages dist/ is an artifact. Compare it with the independently rebuilt tree and preserve the last deployed manifest.",
+  "analytics_mode": "consent",
+  "exclude": [
+    "tests",
+    "scripts",
+    "audit-reports",
+    "notes",
+    "handoff"
+  ],
+  "source": [
+    "mina_analytics.py",
+    "src/assets/analytics-privacy.js",
+    "image_delivery.py",
+    "scripts/build_pipeline.py",
+    "build.py"
+  ],
+  "build_commands": [
+    [
+      "python",
+      "scripts/build_pipeline.py",
+      "plan"
+    ],
+    [
+      "python",
+      "scripts/build_pipeline.py",
+      "build"
+    ]
+  ]
+}
