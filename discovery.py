@@ -322,15 +322,10 @@ def finalize_discovery(root, dist, host, tracks, features, guides):
             meta += '<link rel="alternate" type="text/markdown" href="' + host + '/tracks/' + tid + '.md">'
         if '/metadata.js' not in content:
             content = content.replace('<script src="' + base_path + '/app.js', '<script src="' + base_path + '/metadata.js?v=' + version + '" defer></script><script src="' + base_path + '/app.js')
-        # Newly added static pages need the same versioned assets and analytics as existing pages.
+        # Newly added static pages need the same versioned assets as existing pages.
         for asset in ('app.js', 'art.js', 'style.css', 'tracks.js', 'playlist.js', 'filters.js', 'timeline.js', 'catalog-explorer.js', 'releases.js'):
             content = re.sub(r'((?:href|src)="[^\"]*/' + re.escape(asset) + r')(?:\?v=[0-9.]+)?"',
                              lambda m: m[1] + '?v=' + version + '"', content)
-        if '<!-- GOOGLE_ANALYTICS -->' not in content:
-            home = (dist / 'index.html').read_text(encoding='utf-8')
-            analytics = re.search(r'<!-- GOOGLE_ANALYTICS -->.*?<!-- /GOOGLE_ANALYTICS -->', home, flags=re.S)
-            if analytics:
-                meta += analytics[0]
         share_urls=[('X','https://x.com/intent/tweet?text='+encoded(p['title'])+'&url='+encoded(p['url'])),('Facebook','https://www.facebook.com/sharer/sharer.php?u='+encoded(p['url'])),('LINE','https://line.me/R/share?text='+encoded(p['title']+'\n'+p['url']))]
         share_html='<nav class="page-sharing" aria-label="このページをシェア"><span class="share-label">SHARE THIS PAGE</span>'+''.join('<a href="'+esc(u,quote=True)+'" target="_blank" rel="noopener noreferrer" aria-label="'+n+'でこのページをシェア（新しいタブ）">'+n+'</a>' for n,u in share_urls)+'</nav>'
         content=content.replace('</footer>',share_html+'</footer>')

@@ -1,3 +1,6 @@
-# Additive GA4 events
+# MINA analytics (2026-12-28)
 
-Existing playback, playlist, sharing and creator-site events remain unchanged. Added: select_filter (fixed filter_key only), select_listening_shelf (public shelf_id), art_open (manual display succeeded), sample_playback_start (YouTube sample iframe reports playing; repeated state ignored). The iframe source window and YouTube origin are checked. Search terms and playlist names are excluded. GA4 property key-event settings and receipt confirmation remain separate.
+- MINA Official (G-H8FLV1B8H1 / GTM-5C8NB8QH), `site_id=cratediggin`, `site_category=music`. No legacy transport. Consent per site; explicit opt-in, old refusals, production/test, browser privacy settings, unknown/redirect/noindex/404 routes excluded.
+- One manual page_view per successful canonical display, including SPA navigation/back; no query, hash, raw referrer, typed search or personal playlist history. Sitemap-derived paths only. Full and incremental outputs are finalized by mina_analytics.py.
+- Successful public playback, verified sample iframe playing (exact origin and source; repeated state suppressed), fixed filter type, general shelf/art open, successful share, and transitions to approved MINA music sites only. Public record IDs are validated against the current sitemap. No private playlist add/remove/restore/reorder, names, or queue history. No advertising use.
+- To validate, run the isolated VM/build/browser tests through Pages CI. The browser uses local artifact bytes and intercepts all network requests; no test event is sent to Google. Live receipt is verified separately from natural reader traffic. Existing user data, profile and catalog remain unchanged.

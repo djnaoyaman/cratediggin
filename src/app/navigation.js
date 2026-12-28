@@ -78,15 +78,10 @@
    .catch(()=>{});
  }
  function trackInteraction(name,params={}){
-  // Only public catalog IDs and fixed action values; never names typed into MY CRATE or search text.
-  try{
-   if(typeof window.gtag!=='function'||location.hostname!=='djnaoyaman.github.io'||window['ga-disable-G-71ENPHWEJH']===true)return;
-   const schemas={playback_start:['song_id','content_type'],add_to_playlist:['song_id'],remove_from_playlist:['song_id'],restore_to_playlist:['song_id'],reorder_playlist:['song_id','direction'],share:['method','content_type','item_id']};
-   if(!schemas[name])return;
-   const safe={send_to:'G-71ENPHWEJH',transport_type:'beacon',page_location:location.origin+location.pathname,page_referrer:''};
-   for(const key of schemas[name]){const value=params[key];if(typeof value==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(value))safe[key]=value;}
-   window.gtag('event',name,safe);
-  }catch(_){};
+  // Personal crate/playlist storage and history never leave the browser.
+  // Existing successful sharing and verified player state use the common consent gate.
+  if(name==='playback_start'&&((typeof customMode!=='undefined'&&customMode)||(typeof queueCustom!=='undefined'&&queueCustom)))return;
+  if(name==='playback_start'||name==='share')window.CrateAnalyticsPrivacy?.send(name,params);
  }
  function articleByline(value){
   const p=pageRegistry[value];
