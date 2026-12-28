@@ -10,6 +10,10 @@ permissions:
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pages-pr-validation-{0}', github.event.pull_request.number) || 'github-pages' }}
   cancel-in-progress: true
+# Pin Python iteration order across independent runners, including equal casefold keys.
+env:
+  PYTHONHASHSEED: '137'
+  TZ: UTC
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -85,6 +89,9 @@ jobs:
       - name: Build selected outputs
         if: steps.plan.outputs.publish == 'true'
         run: python scripts/build_pipeline.py build
+      - name: Save inventory before QA
+        if: steps.plan.outputs.publish == 'true'
+        run: python .github/mina/release.py before
       - name: Validate authored profile and affected outputs
         if: steps.plan.outputs.publish == 'true'
         run: python scripts/validate_site.py --mode "${{ steps.plan.outputs.mode }}"
@@ -152,7 +159,9 @@ jobs:
         if: steps.plan.outputs.publish == 'true'
         with:
           name: mina-delivery
-          path: ${{ runner.temp }}/mina-live.json
+          path: |
+            ${{ runner.temp }}/mina-live.json
+            ${{ runner.temp }}/native.json
           if-no-files-found: error
           retention-days: 14
       - name: Save validated site outputs
@@ -338,7 +347,9 @@ jobs:
         if: always()
         with:
           name: mina-risk
-          path: ${{ runner.temp }}/mina-risk.json
+          path: |
+            ${{ runner.temp }}/mina-risk.json
+            ${{ runner.temp }}/independent.json
           retention-days: 14
   contract:
     name: MINA publication contract
@@ -346,6 +357,22 @@ jobs:
     needs: [validate, integrity]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v4
+        if: needs.validate.outputs.publish == 'true' && needs.validate.result == 'success' && needs.integrity.result == 'success'
+        with:
+          pattern: mina-*
+          merge-multiple: true
+      - name: List differing release files
+        if: needs.validate.outputs.publish == 'true' && needs.validate.result == 'success' && needs.integrity.result == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a,b=[json.loads(Path(k+'.json').read_text()) for k in ('native','independent')]
+          diff=sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k))
+          print('Output file differences:',len(diff),diff[:50],flush=True)
+          if diff: raise SystemExit(1)
+          PY
       - name: Require successful QA, valid level and matching release bytes
         env:
           NATIVE: ${{ needs.validate.result }}

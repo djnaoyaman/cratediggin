@@ -97,6 +97,7 @@ def guard():
     build(Path.cwd(),level==4 or not state or state['source_sha']!=base)
     new=Path('dist')
     b=record(new)
+    Path(os.environ['RUNNER_TEMP'],'independent.json').write_text(json.dumps(b,sort_keys=True))
     compare(old,new,a,b)
     assert all('songs/'+ident+'.html' in b for ident in ids)
     if level>=2:
@@ -113,8 +114,14 @@ def guard():
     print('Protected',len(ids),'songs and',len(b),'files')
 if __name__=='__main__':
     if sys.argv[1]=='guard':guard()
+    elif sys.argv[1]=='before':
+        Path(os.environ['RUNNER_TEMP'],'before.json').write_text(json.dumps(snapshot(Path('dist')),sort_keys=True))
     elif sys.argv[1]=='actual':
-        record(Path('dist'))
+        a=json.loads(Path(os.environ['RUNNER_TEMP'],'before.json').read_text())
+        b=record(Path('dist'))
+        diff=sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k))
+        if diff: raise ValueError('Output changed during existing QA: '+str(diff[:50]))
+        Path(os.environ['RUNNER_TEMP'],'native.json').write_text(json.dumps(b,sort_keys=True))
         Path(os.environ['RUNNER_TEMP'],'mina-live.json').write_text(json.dumps(probes(Path('dist'),song_ids(Path('tracks.json').read_bytes()))))
     elif sys.argv[1]=='live':
         samples=json.loads(Path(os.environ['RUNNER_TEMP'],'mina-live.json').read_text())
