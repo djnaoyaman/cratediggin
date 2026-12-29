@@ -70,8 +70,34 @@ def compare(old,new,a,b):
         if p in a:
             assert (now.canon,now.private(),now.tracking)==(was.canon,was.private(),was.tracking),p
             assert was.articles<=now.articles and was.ids<=now.ids,p
+        assert not now.broken_social(p,site,b)-was.broken_social(p,site,a),('broken social image',p)
+        assert {k for k,u in was.social if u}<={k for k,u in now.social if u},('removed social image',p)
         assert not now.missing(p,site,b)-was.missing(p,site,a),p
         assert not (now.fragments-now.targets)-(was.fragments-was.targets),p
+def test_output_social():
+    # Exercise the same generated-artifact comparison used before Pages deploy.
+    with tempfile.TemporaryDirectory() as tmp:
+        old,new=(Path(tmp)/name for name in ('old','new'))
+        tag='<meta property="og:image" content="og-image.jpg">'
+        page='<html><head>'+tag+'</head><body>Sample</body></html>'
+        for root in (old,new):
+            root.mkdir()
+            (root/'sitemap.xml').write_text('<urlset><url><loc>'+site+'</loc></url></urlset>')
+            (root/'og-image.jpg').write_bytes(b'fixture')
+            (root/'index.html').write_text(page)
+        a=inventory(old)
+        for markup,blocked in [
+            (page.replace('og-image.jpg','missing.jpg'),True),
+            (page.replace(tag,''),True),
+            (page.replace('og-image.jpg','og-image.jpg?v=2'),False),
+            (page.replace(tag,tag+'<meta name="twitter:image" content="gone.jpg">'),True),
+        ]:
+            (new/'index.html').write_text(markup)
+            try: compare(old,new,a,inventory(new))
+            except AssertionError as exc:
+                assert blocked and ('social image' in str(exc)),exc
+            else: assert not blocked,'Injected social preview loss was not rejected'
+        print('4 generated social preview fixtures passed')
 def guard():
     base=os.environ['BASE_SHA']
     level=int(os.environ['LEVEL'])
@@ -105,6 +131,7 @@ def guard():
         for path in json.loads((Path(os.environ['RUNNER_TEMP'])/'mina-risk.json').read_text())['images']:
             with Image.open(path) as im: im.load()
     if level==4:
+        test_output_social()
         for key in ('index.html','songs/'+ids[0]+'.html'):
             bad=dict(b); del bad[key]
             try: required_files(b,bad)
